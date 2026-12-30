@@ -1,0 +1,157 @@
+/* ==========================================================================
+   TaskMaster Design Tokens — Light & Dark Modes + Dynamic Accent Palettes
+   ========================================================================== */
+
+:root {
+  /* Brand / Accent defaults (Indigo Violet) */
+  --brand-primary: #4f46e5;
+  --brand-secondary: #7c3aed;
+  --brand-accent: #06b6d4;
+  --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #06b6d4 100%);
+  --brand-gradient-soft: linear-gradient(
+    135deg,
+    rgba(79, 70, 229, 0.12) 0%,
+    rgba(124, 58, 237, 0.12) 55%,
+    rgba(6, 182, 212, 0.12) 100%
+  );
+  --brand-glow: rgba(79, 70, 229, 0.28);
+
+  /* Semantic Status Colors */
+  --color-success: #10b981;
+  --color-success-bg: rgba(16, 185, 129, 0.12);
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.13);
+  --color-danger: #ef4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-info: #3b82f6;
+  --color-info-bg: rgba(59, 130, 246, 0.12);
+
+  /* Light Mode Surfaces */
+  --bg-canvas: #f3f5fb;
+  --bg-canvas-accent: radial-gradient(
+      circle at 12% 10%,
+      rgba(79, 70, 229, 0.08) 0%,
+      transparent 40%
+    ),
+    radial-gradient(circle at 88% 8%, rgba(6, 182, 212, 0.07) 0%, transparent 38%);
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-muted: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
+  --bg-sidebar: rgba(255, 255, 255, 0.92);
+  --bg-header: rgba(243, 245, 251, 0.82);
+  --bg-input: #f8fafc;
+  --bg-overlay: rgba(15, 23, 42, 0.45);
+
+  /* Light Mode Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+  --shadow-brand: 0 8px 22px -6px var(--brand-glow);
+
+  /* Layout Dimensions */
+  --sidebar-width: 268px;
+  --header-height: 76px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-smooth);
+  --transition-normal: 240ms var(--ease-smooth);
+}
+
+/* Dark Mode Palette */
+[data-theme='dark'] {
+  --bg-canvas: #080c15;
+  --bg-canvas-accent: radial-gradient(
+      circle at 12% 8%,
+      rgba(99, 102, 241, 0.16) 0%,
+      transparent 42%
+    ),
+    radial-gradient(circle at 90% 10%, rgba(6, 182, 212, 0.11) 0%, transparent 40%);
+  --bg-surface: #111827;
+  --bg-surface-elevated: #161f33;
+  --bg-surface-muted: #0d1320;
+  --bg-surface-hover: #1a243a;
+  --bg-sidebar: rgba(13, 19, 32, 0.94);
+  --bg-header: rgba(8, 12, 21, 0.8);
+  --bg-input: #0d1320;
+  --bg-overlay: rgba(2, 6, 23, 0.7);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0f172a;
+
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-default: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.56);
+}
+
+/* Dynamic Accent Themes */
+[data-accent='ocean'] {
+  --brand-primary: #0284c7;
+  --brand-secondary: #2563eb;
+  --brand-accent: #14b8a6;
+  --brand-gradient: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #14b8a6 100%);
+  --brand-gradient-soft: linear-gradient(
+    135deg,
+    rgba(2, 132, 199, 0.14) 0%,
+    rgba(37, 99, 235, 0.14) 55%,
+    rgba(20, 184, 166, 0.14) 100%
+  );
+  --brand-glow: rgba(2, 132, 199, 0.32);
+}
+
+[data-accent='emerald'] {
+  --brand-primary: #059669;
+  --brand-secondary: #0d9488;
+  --brand-accent: #0ea5e9;
+  --brand-gradient: linear-gradient(135deg, #059669 0%, #0d9488 55%, #0ea5e9 100%);
+  --brand-gradient-soft: linear-gradient(
+    135deg,
+    rgba(5, 150, 105, 0.14) 0%,
+    rgba(13, 148, 136, 0.14) 55%,
+    rgba(14, 165, 233, 0.14) 100%
+  );
+  --brand-glow: rgba(5, 150, 105, 0.3);
+}
+
+[data-accent='sunset'] {
+  --brand-primary: #e11d48;
+  --brand-secondary: #db2777;
+  --brand-accent: #f97316;
+  --brand-gradient: linear-gradient(135deg, #e11d48 0%, #db2777 55%, #f97316 100%);
+  --brand-gradient-soft: linear-gradient(
+    135deg,
+    rgba(225, 29, 72, 0.14) 0%,
+    rgba(219, 39, 119, 0.14) 55%,
+    rgba(249, 115, 22, 0.14) 100%
+  );
+  --brand-glow: rgba(225, 29, 72, 0.3);
+}
